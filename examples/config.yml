@@ -1,0 +1,46 @@
+---
+LogLevel: -1
+RunMode: 0
+Address: 0.0.0.0
+Port: 18888
+ProcessConfigs:
+  - UriPattern: '\/'
+    Command: "examples/bash/count.sh"
+    Args:
+      - 10
+      - 0.5
+    Binary: false
+    CaptureStdErr: false
+  - UriPattern: '\/count\/(\d*)\/((\d*)(\.5)?)'
+    Command: "examples/bash/count.sh"
+    Args:
+      - $1
+      - $2
+    Binary: false
+    CaptureStdErr: false
+  - UriPattern: '\/send'
+    Command: "examples/bash/send-receive.sh"
+    Args:
+      - -s
+      - ${sid}
+    Binary: false
+    CaptureStdErr: false
+  - UriPattern: '\/echo'
+    Command: "examples/bash/echo.sh"
+    Args:
+    Binary: false
+    CaptureStdErr: true
+    StdErrJson: false
+    InitialInputs:
+      - "Test_${sid}"
+      - "Test_1"
+    CloseInputs:
+      - "Test_${sid}"
+      - "Test_2"
+  - UriPattern: '\/random\/(\d+)\/(\d+)'
+    Command: "examples/bash/print-random.sh"
+    Args:
+      - $1
+      - $2
+    Binary: true
+    CaptureStdErr: false
